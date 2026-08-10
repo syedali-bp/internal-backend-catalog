@@ -6,7 +6,8 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/syeali-bp/go-practice/config/database"
- "github.com/syeali-bp/go-practice/config/database/Seeds"
+	"github.com/syeali-bp/go-practice/config/database/Seeds"
+	"github.com/syeali-bp/go-practice/internal/catalog"
 	"github.com/syeali-bp/go-practice/internal/user"
 )
 
@@ -30,14 +31,19 @@ func main() {
 		log.Fatal("Failed to run seeds", err)
 	}
 
-//   ////////////////Product Module////////////////////////////////
-// 	productservice := product.NewService(db)
-// 	productcontroller := product.NewController(productservice)
-// 	product.RoutersRegister(router, productcontroller)
-// /////////////////User Module////////////////////////////////////
-// 	userservice := user.NewService(db)
-// 	usercontroller := user.NewController(userservice)
-// 	user.RoutersRegister(router, usercontroller)
+	////////////////Catalog Module////////////////////////////////
+	catalogService := catalog.NewService(db)
+	catalogController := catalog.NewController(catalogService)
+	catalog.RegisterRouter(router, catalogController)
+
+	//   ////////////////Product Module////////////////////////////////
+	// 	productservice := product.NewService(db)
+	// 	productcontroller := product.NewController(productservice)
+	// 	product.RoutersRegister(router, productcontroller)
+	// /////////////////User Module////////////////////////////////////
+	// 	userservice := user.NewService(db)
+	// 	usercontroller := user.NewController(userservice)
+	// 	user.RoutersRegister(router, usercontroller)
 	router.GET("/ping", func(c *gin.Context) {
 		// Return JSON response
 		c.JSON(http.StatusOK, gin.H{
