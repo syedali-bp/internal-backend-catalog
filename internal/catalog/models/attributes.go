@@ -23,9 +23,8 @@ type AttributeDefinition struct {
     // Relationships
     Category *Category `gorm:"foreignKey:CategoryID" json:"category,omitempty"`
 
-    // Values using this definition
-    // TODO: Uncomment once ProductAttributeValue table is created
-    // Values []ProductAttributeValue `gorm:"foreignKey:AttributeDefinitionID" json:"values,omitempty"`
+	// Relationships
+	Values []ProductAttributeValue `gorm:"foreignKey:AttributeDefinitionID" json:"values,omitempty"`
 }
 
 func (AttributeDefinition) TableName() string {

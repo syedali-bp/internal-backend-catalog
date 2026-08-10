@@ -1,0 +1,7 @@
+./attributes.go
+./base.go
+./brand.go
+./category.go
+./manufacturer.go
+./product.go
+./vertical.go

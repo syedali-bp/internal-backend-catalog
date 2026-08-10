@@ -10,5 +10,10 @@ func RegisterRouter(router *gin.Engine, controller *Controller) {
 		catalog.GET("/manufacturers", controller.GetManufacturers)
 		catalog.GET("/brands", controller.GetBrands)
 		catalog.GET("/attributes", controller.GetAttributeDefinitions)
+		// catalog.POST("/product-attributes/search", controller.GetProductAttributes)
+
+		// Product management
+		catalog.POST("/products", controller.AddProduct)
+		// catalog.POST("/products/attributes", controller.GetProductAttributes)
 	}
 }

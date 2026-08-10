@@ -9,9 +9,9 @@ import (
 )
 
 const (
-	defaultCategoryCount            = 20
-	defaultBrandCount               = 14
-	defaultAttributeDefinitionCount = 24
+	defaultCategoryCount            = 5
+	defaultBrandCount               = 3
+	defaultAttributeDefinitionCount = 8
 )
 
 type SeedData struct {

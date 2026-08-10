@@ -18,12 +18,12 @@ func RunMigrations(db *gorm.DB) error {
         &models.AttributeDefinition{},
         &models.Manufacturer{},
         &models.Brand{},
-        // &models.Product{},              // From previous conversation
-        // &models.ProductVariant{},       // From previous conversation
-        // &models.Barcode{},              // From previous conversation
-        // &models.PackagingLevel{},       // From previous conversation
-        // &models.ProductAttributeValue{}, // From previous conversation
-        // &models.MediaAsset{},           // From previous conversation
+        &models.Product{},
+        &models.ProductVariant{},
+        &models.Barcode{},
+        &models.PackagingLevel{},
+        &models.ProductAttributeValue{},
+        &models.MediaAsset{},
     )
     
     if err != nil {
