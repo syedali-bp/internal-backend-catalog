@@ -2,6 +2,7 @@ package catalog
 
 import (
 	"errors"
+	"log"
 	"strings"
 	"time"
 
@@ -62,6 +63,27 @@ func (s *Service) GetAllAttributeDefinitions() ([]models.AttributeDefinition, er
 		Find(&attributes).Error
 	return attributes, err
 }
+// var ErrorNotCategoryFoundByProductId = errors.New("No Category Found by this product id")
+func (s *Service)GetCategoryByProductId(id string)([]models.Category,error){
+	var category []models.Category
+	err:=s.db.Where("vertical_id=?",id).Find(&category).Error
+	if err!=nil{
+		log.Printf("DB query failed: %v", err)
+		return nil,err
+	}
+	return category,nil
+}
+
+func (s *Service)GetAttributesByCateogryId(id string)([]models.AttributeDefinition,error){
+	var attribute_defination []models.AttributeDefinition
+	err:=s.db.Where("category_id=?",id).Find(&attribute_defination).Error
+	if err!=nil{
+		log.Printf("DB query failed: %v", err)
+		return nil,err
+	}
+	return attribute_defination,nil
+}
+
 
 // AddProductCatalog creates a new product with variants, attributes, and barcodes in a single transaction
 func (s *Service) AddProductCatalog(req *AddProductRequest) (*AddProductResponse, error) {

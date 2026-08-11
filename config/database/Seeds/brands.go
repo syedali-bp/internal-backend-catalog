@@ -45,7 +45,16 @@ func SeedBrands(db *gorm.DB, manufacturers map[string]string, verticals map[stri
 		},
 	}
 
-	return db.Create(&brands).Error
+	for i := range brands {
+		// normalized_name is globally unique, so it is the stable identity for a
+		// brand seed. FirstOrCreate makes startup seeding safe after a partial run.
+		if err := db.Where("normalized_name = ?", brands[i].NormalizedName).
+			FirstOrCreate(&brands[i]).Error; err != nil {
+			return err
+		}
+	}
+
+	return nil
 }
 
 func stringPtr(s string) *string {

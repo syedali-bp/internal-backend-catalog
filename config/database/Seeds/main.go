@@ -9,9 +9,9 @@ import (
 )
 
 const (
-	defaultCategoryCount            = 5
+	defaultCategoryCount            = 7
 	defaultBrandCount               = 3
-	defaultAttributeDefinitionCount = 8
+	defaultAttributeDefinitionCount = 7
 )
 
 type SeedData struct {
@@ -49,7 +49,9 @@ func RunAllSeeds(db *gorm.DB) error {
 		}
 		// Store category IDs for later use
 		var allCats []models.Category
-		tx.Find(&allCats)
+		if err := tx.Find(&allCats).Error; err != nil {
+			return err
+		}
 		for _, cat := range allCats {
 			seed.Categories[cat.Slug] = cat.ID
 		}

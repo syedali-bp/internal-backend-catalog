@@ -65,7 +65,37 @@ func (c *Controller) GetAttributeDefinitions(ctx *gin.Context) {
 
 	ctx.JSON(http.StatusOK, gin.H{"data": attributes})
 }
+func (c *Controller) GetCategoryByProductId(ctx *gin.Context) {
+	id := ctx.Param("vertical_id")
+	if id == "" {
+		ctx.JSON(http.StatusBadRequest, gin.H{"error": "vertical_id is required"})
+		return
+	}
 
+	categories, err := c.service.GetCategoryByProductId(id)
+	if err != nil {
+		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to retrieve categories"})
+		return
+	}
+
+	ctx.JSON(http.StatusOK, gin.H{"data": categories})
+}
+
+func (c *Controller) GetAttributesDefinationByCategoryId(ctx *gin.Context) {
+	id := ctx.Param("category_id")
+	if id == "" {
+		ctx.JSON(http.StatusBadRequest, gin.H{"error": "category_id is required"})
+		return
+	}
+
+	attributes_defination, err := c.service.GetAttributesByCateogryId(id)
+	if err != nil {
+		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to retrieve categories"})
+		return
+	}
+
+	ctx.JSON(http.StatusOK, gin.H{"data": attributes_defination})
+}
 func (c *Controller) AddProduct(ctx *gin.Context) {
 	var req AddProductRequest
 

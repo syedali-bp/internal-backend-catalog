@@ -97,5 +97,14 @@ func SeedAttributeDefinitions(db *gorm.DB, categories map[string]string) error {
 		},
 	}
 
-	return db.Create(&attributes).Error
+	for i := range attributes {
+		// Attribute codes are unique within a category (enforced by the model
+		// hook), which gives seeds a natural idempotency key.
+		if err := db.Where("category_id = ? AND code = ?", attributes[i].CategoryID, attributes[i].Code).
+			FirstOrCreate(&attributes[i]).Error; err != nil {
+			return err
+		}
+	}
+
+	return nil
 }

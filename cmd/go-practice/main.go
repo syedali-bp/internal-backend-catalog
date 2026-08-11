@@ -8,7 +8,6 @@ import (
 	"github.com/syeali-bp/go-practice/config/database"
 	"github.com/syeali-bp/go-practice/config/database/Seeds"
 	"github.com/syeali-bp/go-practice/internal/catalog"
-	"github.com/syeali-bp/go-practice/internal/user"
 )
 
 func main() {
@@ -18,12 +17,6 @@ func main() {
 	// Run catalog migrations first
 	if err := database.RunMigrations(db); err != nil {
 		log.Fatal("Failed to run catalog migrations:", err)
-	}
-
-	// Run user migrations
-	err := user.RunMigration(db)
-	if err != nil {
-		log.Fatal("Failed to add or update db")
 	}
 
 	// Seed database

@@ -19,7 +19,9 @@ func SeedCategories(db *gorm.DB, verticals map[string]string) error {
 		SortOrder:  1,
 		IsActive:   true,
 	}
-	db.Create(&beverages)
+	if err := seedCategory(db, &beverages); err != nil {
+		return err
+	}
 
 	// Level 1
 	carbonated := models.Category{
@@ -30,7 +32,9 @@ func SeedCategories(db *gorm.DB, verticals map[string]string) error {
 		SortOrder:  1,
 		IsActive:   true,
 	}
-	db.Create(&carbonated)
+	if err := seedCategory(db, &carbonated); err != nil {
+		return err
+	}
 
 	// Level 2
 	cola := models.Category{
@@ -41,7 +45,9 @@ func SeedCategories(db *gorm.DB, verticals map[string]string) error {
 		SortOrder:  1,
 		IsActive:   true,
 	}
-	db.Create(&cola)
+	if err := seedCategory(db, &cola); err != nil {
+		return err
+	}
 
 	// Dairy branch
 	dairy := models.Category{
@@ -51,7 +57,9 @@ func SeedCategories(db *gorm.DB, verticals map[string]string) error {
 		SortOrder:  2,
 		IsActive:   true,
 	}
-	db.Create(&dairy)
+	if err := seedCategory(db, &dairy); err != nil {
+		return err
+	}
 
 	milk := models.Category{
 		VerticalID: verticals["mart"],
@@ -61,7 +69,9 @@ func SeedCategories(db *gorm.DB, verticals map[string]string) error {
 		SortOrder:  1,
 		IsActive:   true,
 	}
-	db.Create(&milk)
+	if err := seedCategory(db, &milk); err != nil {
+		return err
+	}
 
 	// ==================== COMPUTER VERTICAL ====================
 	components := models.Category{
@@ -71,7 +81,9 @@ func SeedCategories(db *gorm.DB, verticals map[string]string) error {
 		SortOrder:  1,
 		IsActive:   true,
 	}
-	db.Create(&components)
+	if err := seedCategory(db, &components); err != nil {
+		return err
+	}
 
 	ram := models.Category{
 		VerticalID: verticals["computer"],
@@ -81,7 +93,20 @@ func SeedCategories(db *gorm.DB, verticals map[string]string) error {
 		SortOrder:  1,
 		IsActive:   true,
 	}
-	db.Create(&ram)
+	if err := seedCategory(db, &ram); err != nil {
+		return err
+	}
 
 	return nil
+}
+
+func seedCategory(db *gorm.DB, category *models.Category) error {
+	query := db.Where("vertical_id = ? AND slug = ?", category.VerticalID, category.Slug)
+	if category.ParentID == nil {
+		query = query.Where("parent_id IS NULL")
+	} else {
+		query = query.Where("parent_id = ?", *category.ParentID)
+	}
+
+	return query.FirstOrCreate(category).Error
 }
