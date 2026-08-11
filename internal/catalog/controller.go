@@ -1,9 +1,8 @@
 package catalog
 
 import (
-	"net/http"
-
 	"github.com/gin-gonic/gin"
+	"github.com/syeali-bp/go-practice/utils/response"
 )
 
 type Controller struct {
@@ -19,51 +18,51 @@ func NewController(service *Service) *Controller {
 func (c *Controller) GetVerticals(ctx *gin.Context) {
 	verticals, err := c.service.GetAllVerticals()
 	if err != nil {
-		ctx.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.Error(err)
 		return
 	}
 
-	ctx.JSON(http.StatusOK, gin.H{"data": verticals})
+	response.OK(ctx, verticals)
 }
 
 func (c *Controller) GetCategories(ctx *gin.Context) {
 	categories, err := c.service.GetAllCategories()
 	if err != nil {
-		ctx.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.Error(err)
 		return
 	}
 
-	ctx.JSON(http.StatusOK, gin.H{"data": categories})
+	response.OK(ctx, categories)
 }
 
 func (c *Controller) GetManufacturers(ctx *gin.Context) {
 	manufacturers, err := c.service.GetAllManufacturers()
 	if err != nil {
-		ctx.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.Error(err)
 		return
 	}
 
-	ctx.JSON(http.StatusOK, gin.H{"data": manufacturers})
+	response.OK(ctx, manufacturers)
 }
 
 func (c *Controller) GetBrands(ctx *gin.Context) {
 	brands, err := c.service.GetAllBrands()
 	if err != nil {
-		ctx.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.Error(err)
 		return
 	}
 
-	ctx.JSON(http.StatusOK, gin.H{"data": brands})
+	response.OK(ctx, brands)
 }
 
 func (c *Controller) GetAttributeDefinitions(ctx *gin.Context) {
 	attributes, err := c.service.GetAllAttributeDefinitions()
 	if err != nil {
-		ctx.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		ctx.Error(err)
 		return
 	}
 
-	ctx.JSON(http.StatusOK, gin.H{"data": attributes})
+	response.OK(ctx, attributes)
 }
 
 func (c *Controller) AddProduct(ctx *gin.Context) {

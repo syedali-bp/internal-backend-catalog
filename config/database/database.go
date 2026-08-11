@@ -1,16 +1,33 @@
 package database
 
 import (
-	"log"
+	"fmt"
+	"os"
+	"strings"
 
-	"gorm.io/driver/sqlite"
+	"github.com/glebarez/sqlite"
 	"gorm.io/gorm"
 )
-func Connection() *gorm.DB{
-	db,err:=gorm.Open(sqlite.Open("catalog.db"),&gorm.Config{})
-	if err !=nil{
-		log.Fatal("Failed to connect with the dv")
+
+const defaultSQLitePath = "catalog.db"
+
+// Connection opens the configured SQLite database. DB_PATH can override the
+// project default and DB_TYPE, when supplied, must be "sqlite".
+func Connection() (*gorm.DB, error) {
+	dbType := strings.TrimSpace(os.Getenv("DB_TYPE"))
+	if dbType != "" && !strings.EqualFold(dbType, "sqlite") {
+		return nil, fmt.Errorf("unsupported DB_TYPE %q: only sqlite is configured", dbType)
 	}
-	return db
+
+	path := strings.TrimSpace(os.Getenv("DB_PATH"))
+	if path == "" {
+		path = defaultSQLitePath
+	}
+
+	db, err := gorm.Open(sqlite.Open(path), &gorm.Config{})
+	if err != nil {
+		return nil, fmt.Errorf("open SQLite database %q: %w", path, err)
+	}
+	return db, nil
 
 }

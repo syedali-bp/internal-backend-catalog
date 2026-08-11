@@ -9,11 +9,22 @@ import (
 	"github.com/syeali-bp/go-practice/config/database/Seeds"
 	"github.com/syeali-bp/go-practice/internal/catalog"
 	"github.com/syeali-bp/go-practice/internal/user"
+	"github.com/syeali-bp/go-practice/middleware"
 )
 
 func main() {
 	router := gin.Default()
-	db := database.Connection()
+
+	// Centralised error handling for every route registered below.
+	router.Use(middleware.ErrorHandler())
+	router.HandleMethodNotAllowed = true
+	router.NoRoute(middleware.NotFoundHandler())
+	router.NoMethod(middleware.MethodNotAllowedHandler())
+
+	db, err := database.Connection()
+	if err != nil {
+		log.Fatal("Failed to connect to the database:", err)
+	}
 
 	// Run catalog migrations first
 	if err := database.RunMigrations(db); err != nil {
@@ -21,7 +32,7 @@ func main() {
 	}
 
 	// Run user migrations
-	err := user.RunMigration(db)
+	err = user.RunMigration(db)
 	if err != nil {
 		log.Fatal("Failed to add or update db")
 	}
